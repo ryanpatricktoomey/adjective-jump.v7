@@ -334,7 +334,7 @@ this.board.offerPowerups(() => {
 
     switch (type) {
       case 'time':
-        this.scoreSystem.addTime(10);
+        this.scoreSystem.addTime(5);
         break;
       case 'shield':
         this.scoreSystem.activateShield();
