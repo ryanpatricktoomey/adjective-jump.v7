@@ -111,14 +111,14 @@ AJ.GameScene = class GameScene extends Phaser.Scene {
     // Emit initial HUD values after UIScene has had a frame to register listeners
     this.time.delayedCall(50, () => {
       this.events.emit('levelName',    this.levelConfig.name);
-      this.events.emit('timeUpdate',   this.levelConfig.timeLimit);
+      this.events.emit('timeUpdate', 30);
       this.events.emit('livesUpdate',  this.scoreSystem.lives);
       this._emitScore();
     });
 
     // ── Timer ──────────────────────────────────────────
-    this.scoreSystem.startTimer(
-      this.levelConfig.timeLimit,
+   this.scoreSystem.startTimer(
+  30,
       (t) => {
         this.events.emit('timeUpdate', t);
         if (t <= 10) AJ.audio.playTimerWarning();
