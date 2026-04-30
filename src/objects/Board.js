@@ -146,7 +146,7 @@ AJ.Board = class Board {
       t.setTileState('powerup');  // sets t._inputEnabled = true
     });
 
-    this._puWindowTimer = this.scene.time.delayedCall(2500, () => {
+    this._puWindowTimer = this.scene.time.delayedCall(1200, () => {
       available.forEach(t => {
         if (t.state !== 'completed') {
           t.deactivate();  // sets t._inputEnabled = false
