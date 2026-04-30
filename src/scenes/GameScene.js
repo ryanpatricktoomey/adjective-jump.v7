@@ -279,14 +279,20 @@ AJ.GameScene = class GameScene extends Phaser.Scene {
       return;
     }
 
-    // Power-up window (timer already paused), then next phrase
-    this.board.offerPowerups(() => {
-      this.scoreSystem.resumeTimer();
-      this.board.activateNextPhrase(true);
-      this.events.emit('phraseActivated', this.board.currentIdx);
-      this._updatePhraseBar();
-      this._animating = false;
-    });
+   // Power-up window (timer already paused), then next phrase
+// Let taps work during the power-up window.
+this._animating = false;
+
+this.board.offerPowerups(() => {
+  this._animating = true;
+
+  this.scoreSystem.resumeTimer();
+  this.board.activateNextPhrase(true);
+  this.events.emit('phraseActivated', this.board.currentIdx);
+  this._updatePhraseBar();
+
+  this._animating = false;
+});
   }
 
   _handleChainResult(chainResult) {
